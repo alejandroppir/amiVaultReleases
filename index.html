@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar AmiVault</title>
+<meta name="description" content="Cómo instalar AmiVault, el gestor de contraseñas de la familia, en el móvil Android, en Chrome y en la web.">
+<meta name="theme-color" content="#267f17">
+<meta property="og:title" content="Instalar AmiVault">
+<meta property="og:description" content="Las contraseñas de la familia, cifradas y en todos tus dispositivos.">
+<meta property="og:image" content="https://alejandroppir.github.io/amiVaultReleases/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #f3f6f2;
+    --sheet: #ffffff;
+    --raised: #e8efe6;
+    --text: #13240f;
+    --muted: #4a5b45;
+    --hair: rgba(19, 36, 15, 0.12);
+    --accent: #267f17;
+    --on-accent: #ffffff;
+    --link: #1f6a12;
+    --warn: #8a5a00;
+    --warn-bg: rgba(232, 162, 58, 0.12);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0f140e;
+      --sheet: #171e16;
+      --raised: #222b20;
+      --text: #eef3ec;
+      --muted: #b4c0b0;
+      --hair: rgba(255, 255, 255, 0.1);
+      --accent: #57c043;
+      --on-accent: #08160a;
+      --link: #8fdc7f;
+      --warn: #f0b45a;
+      --warn-bg: rgba(232, 162, 58, 0.1);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--link); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 40px 0 8px; display: flex; align-items: center; gap: 18px; }
+  header img { width: 72px; height: 72px; border-radius: 18px; }
+  header .name { font-weight: 800; font-size: 28px; line-height: 1.1; }
+  header .tag { color: var(--muted); font-size: 15px; }
+
+  h1 { font-weight: 800; font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); max-width: 62ch; margin: 0 0 12px; }
+  .version { display: inline-block; font-size: 14px; color: var(--muted); background: var(--raised); border-radius: 999px; padding: 4px 12px; margin: 0 0 28px; }
+  .version:empty { display: none; }
+
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .choice {
+    background: var(--sheet); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .choice h2 { margin: 0; font-size: 20px; font-weight: 800; }
+  .choice p { margin: 0; color: var(--muted); font-size: 15px; }
+  .choice .more { margin-top: auto; font-size: 15px; }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--accent); color: var(--on-accent); text-decoration: none;
+    font-weight: 800; font-size: 16px; border-radius: 999px; padding: 12px 18px; min-height: 50px; white-space: nowrap;
+  }
+  .button:hover { filter: brightness(1.08); }
+  .button--quiet { background: transparent; color: var(--text); border: 1px solid var(--hair); }
+  .button svg { width: 20px; height: 20px; flex: none; }
+
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+  section { padding: 44px 0 4px; scroll-margin-top: 16px; }
+  section h2 { font-size: 26px; font-weight: 800; margin: 0 0 6px; }
+  section > p { color: var(--muted); margin: 0 0 18px; }
+  h3 { font-size: 18px; font-weight: 700; margin: 26px 0 10px; }
+
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li {
+    counter-increment: step; position: relative; padding: 14px 16px 14px 60px;
+    background: var(--sheet); border: 1px solid var(--hair); border-radius: 14px;
+  }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 16px; top: 13px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--raised);
+    display: grid; place-items: center; font-weight: 800; font-size: 15px;
+  }
+  strong { font-weight: 700; }
+  code { font-size: 0.92em; background: var(--raised); border-radius: 6px; padding: 1px 6px; }
+  .small { color: var(--muted); font-size: 15px; }
+
+  .note {
+    margin-top: 16px; padding: 16px 18px; border-radius: 14px;
+    background: var(--warn-bg); border: 1px solid rgba(232, 162, 58, 0.4);
+  }
+  .note b { color: var(--warn); }
+  .note p { margin: 6px 0 0; }
+
+  .link { word-break: break-all; color: var(--muted); font-size: 14px; }
+  .copy {
+    font: inherit; font-weight: 700; font-size: 14px; line-height: 1; color: var(--text); background: transparent;
+    border: 1px solid var(--hair); border-radius: 999px; padding: 10px 14px; cursor: pointer;
+  }
+  .copy:hover { border-color: var(--muted); }
+
+  footer { padding: 48px 0 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--hair); margin-top: 48px; }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    header { padding-top: 24px; }
+    header img { width: 56px; height: 56px; border-radius: 14px; }
+    .button { width: 100%; }
+    ol.steps li { padding-left: 54px; }
+    ol.steps li::before { left: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="assets/logo.png" alt="" width="72" height="72">
+    <div>
+      <div class="name">AmiVault</div>
+      <div class="tag">El gestor de contraseñas de la familia</div>
+    </div>
+  </header>
+
+  <main>
+  <h1>Cómo instalar AmiVault</h1>
+  <p class="lead">Guarda las contraseñas de la familia cifradas en tu dispositivo y tenlas en el móvil, en Chrome y en la web. Para crear tu cuenta necesitas que el administrador de la familia te invite.</p>
+  <p class="version" id="version"></p>
+
+  <div class="choices">
+    <div class="choice">
+      <h2>En el móvil Android</h2>
+      <p>Toca el botón desde tu móvil:</p>
+      <a class="button" href="https://github.com/alejandroppir/amiVaultReleases/releases/latest/download/AmiVault.apk">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+        Descargar app
+      </a>
+      <a class="more" href="#movil">Pasos para el móvil</a>
+    </div>
+    <div class="choice">
+      <h2>En el ordenador</h2>
+      <p>Extensión para Chrome que rellena tus contraseñas:</p>
+      <a class="button" href="https://github.com/alejandroppir/amiVaultReleases/releases/latest/download/AmiVault-extension.zip">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+        Descargar extensión
+      </a>
+      <a class="more" href="#chrome">Pasos para Chrome</a>
+    </div>
+    <div class="choice">
+      <h2>En la web</h2>
+      <p>Desde cualquier navegador, también en iPhone:</p>
+      <a class="button button--quiet" href="https://amivault.web.app">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+        Abrir AmiVault
+      </a>
+      <a class="more" href="#web">Usarla como una app</a>
+    </div>
+  </div>
+
+  <section id="movil">
+    <h2>En el móvil Android</h2>
+    <p>AmiVault no está en Google Play, así que se instala con el archivo de la app (un “APK”). Solo hay que hacerlo una vez: después la propia app te avisa cuando hay una versión nueva.</p>
+    <ol class="steps">
+      <li>Toca <strong>Descargar app</strong> desde el móvil.</li>
+      <li>Cuando termine, toca la notificación de <strong>descarga completada</strong> (o abre <strong>Archivos → Descargas</strong> y toca <strong>AmiVault.apk</strong>).</li>
+      <li>La primera vez, el móvil dirá que no permite instalar apps de ese origen. Toca <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> y vuelve atrás.</li>
+      <li>Toca <strong>Instalar</strong>. Si sale el aviso de <strong>Play Protect</strong>, toca <strong>Más detalles → Instalar de todos modos</strong>.</li>
+      <li>Abre AmiVault e inicia sesión con tu email y tu contraseña maestra (o crea tu cuenta con la invitación).</li>
+    </ol>
+
+    <h3>Desbloquear con la huella</h3>
+    <ol class="steps">
+      <li>Comprueba que el móvil tiene una huella registrada en sus <strong>Ajustes de seguridad</strong>.</li>
+      <li>En AmiVault, ve a <strong>Ajustes</strong> y marca <strong>Desbloquear con huella en este dispositivo</strong>. Si no se puede, ahí mismo te dice por qué.</li>
+    </ol>
+
+    <h3>Rellenar contraseñas en otras apps</h3>
+    <ol class="steps">
+      <li>Abre los <strong>Ajustes</strong> del móvil y busca <strong>Autocompletar</strong> (suele estar en Sistema → Contraseñas, llaves de acceso y autocompletar).</li>
+      <li>En <strong>Servicio preferido</strong>, elige <strong>AmiVault</strong> y acepta el aviso.</li>
+      <li>Para Chrome en el móvil: abre <strong>⋮ → Ajustes → Servicios de autocompletar</strong>, marca <strong>Autocompletar con otro servicio</strong> y cierra Chrome del todo.</li>
+    </ol>
+    <p class="small" style="margin-top:14px">En cualquier app, toca el campo de usuario o contraseña: aparecerá AmiVault. Desbloquea y elige la cuenta.</p>
+  </section>
+
+  <section id="chrome">
+    <h2>En el ordenador (Chrome)</h2>
+    <p>La extensión rellena tus contraseñas en las páginas de inicio de sesión. Funciona en Chrome, Edge y Brave.</p>
+    <ol class="steps">
+      <li>Toca <strong>Descargar extensión</strong> y descomprime el archivo en una carpeta que no vayas a borrar.</li>
+      <li>En Chrome, abre <code>chrome://extensions</code> y activa <strong>Modo de desarrollador</strong> (arriba a la derecha).</li>
+      <li>Pulsa <strong>Cargar descomprimida</strong> y elige esa carpeta.</li>
+      <li>Fija AmiVault con el icono de la pieza de puzle. En una página de inicio de sesión, ábrelo y pulsa <strong>Rellenar</strong>.</li>
+    </ol>
+    <div class="note">
+      <b>Para actualizar la extensión</b>
+      <p>Descárgala de nuevo, sustituye los archivos de la carpeta y pulsa el botón de recargar de AmiVault en <code>chrome://extensions</code>. Al no estar en la Chrome Web Store, no se actualiza sola.</p>
+    </div>
+  </section>
+
+  <section id="web">
+    <h2>En la web</h2>
+    <p>Para iPhone, iPad o cualquier ordenador: <a href="https://amivault.web.app">amivault.web.app</a>.</p>
+    <ol class="steps">
+      <li>En Chrome o Edge: menú <strong>⋮ → Instalar AmiVault</strong>. En iPhone (Safari): <strong>Compartir → Añadir a pantalla de inicio</strong>.</li>
+      <li>Se abre en su propia ventana y funciona sin conexión. Se actualiza sola.</li>
+    </ol>
+  </section>
+
+  <section id="actualizaciones">
+    <h2>Actualizaciones y privacidad</h2>
+    <p>En el móvil no tienes que volver a descargar nada: cuando haya una versión nueva, AmiVault te lo dirá al abrirla. Pulsa <strong>Actualizar</strong> y después <strong>Instalar</strong>. Se instala encima y no pierdes nada. <strong>No desinstales la app</strong> para actualizarla.</p>
+    <p>Todo se cifra en tu dispositivo antes de subirlo: ni Google ni nadie con acceso al servidor puede leerlo. El administrador de la familia puede ver el contenido de tu caja para poder recuperarla y ayudarte.</p>
+  </section>
+  </main>
+
+  <footer>
+    <p>Enlace de descarga directo de la app de Android:</p>
+    <p class="link">https://github.com/alejandroppir/amiVaultReleases/releases/latest/download/AmiVault.apk <button type="button" class="copy" data-copy="https://github.com/alejandroppir/amiVaultReleases/releases/latest/download/AmiVault.apk">Copiar</button></p>
+    <p><a href="https://github.com/alejandroppir/amiVaultReleases/releases">Todas las versiones y sus novedades</a></p>
+  </footer>
+
+</div>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var done = function () { button.textContent = 'Copiado'; setTimeout(function () { button.textContent = 'Copiar'; }, 1500); };
+      try { navigator.clipboard.writeText(button.dataset.copy).then(done, function () {}); } catch (e) {}
+    });
+  });
+  // Shows the latest published version; without it (offline, API limit) the badge just stays hidden.
+  fetch('https://api.github.com/repos/alejandroppir/amiVaultReleases/releases/latest')
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (release) {
+      if (!release) return;
+      var date = new Date(release.published_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('version').textContent = 'Versión ' + release.tag_name.replace(/^v/, '') + ' · ' + date;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
